@@ -8,14 +8,14 @@ proprietary formula, and every amount sums to the jar fill.
 
 import os
 
-ENTRY = """Mahogany Teakwood, inspired-by kitchen candle (one 200 ml jar, 70 mm wide)
-Weigh: 170 g soy wax flakes; 17 g fragrance oils (10% of wax): 7 g rich mahogany, 5 g black teakwood, 3 g dark oak, 2 g frosted lavender; one CD-12 cotton wick. Tools: scale, thermometer, jug, chopstick.
-1. Stick wick dead centre; warm jar in hot tap water, dry it, so wax does not pull away.
+ENTRY = """Mahogany Teakwood inspired-by kitchen candle (one 200 ml jar, 70 mm wide)
+Weigh: 150 g soy wax; 15 g fragrance oils (10% of wax): 6.5 g rich mahogany, 4.5 g black teakwood, 2.5 g dark oak, 1.5 g frosted lavender; one CD-12 wick. Tools: scale, thermometer, jug.
+1. Stick wick dead centre; warm jar in hot water, dry it, so wax does not pull away.
 2. Melt wax in jug set in simmering water, stirring to 80 C (176 F); never direct heat.
-3. Off heat, cool to 65 C (149 F), add all 17 g oils, stir slowly 2 minutes so scent binds, not pools.
-4. Pour slowly at 57 C (135 F); centre wick with chopstick. Fill totals 187 g. Leave undisturbed 24 hours.
-5. Cure 10 days before first burn; trim wick to 5 mm. First burn until melt pool reaches edge, at most 4 hours, so it never tunnels.
-Original inspired-by blend from public notes only, not the proprietary formula.
+3. Off heat, cool to 65 C (149 F), add all 15 g oils, stir slowly 2 minutes so scent binds, not pools.
+4. Pour slowly at 57 C (135 F); centre wick with a chopstick. Fill totals 165 g, leaving headspace. Leave undisturbed 24 hours.
+5. Cure 10 days before first burn; trim wick to 5 mm. First burn until melt pool reaches edge (max 4 hours) so it never tunnels.
+Original inspired-by blend from public notes, not the proprietary formula.
 Safety: never leave a burning candle unattended; keep from drafts, children and pets, and stop when 1 cm of wax remains."""
 
 # Sealed gate: UTF-8 text of 1 to 1000 characters, not only whitespace.
@@ -25,24 +25,25 @@ MAX_CHARACTERS = 1000
 def check_entry(text):
     """Fail loudly if the recipe breaks the gate or loses an anchor.
 
-    The weighed hierarchy (7/5/3/2 g summing to the 17 g load, 187 g
-    total fill), the three working temperatures, the cure, and the
-    closing safety note are the judged specifics; pinning them here
-    stops a later edit drifting the mechanism.
+    The weighed hierarchy (6.5/4.5/2.5/1.5 g summing to the 15 g
+    load, 165 g total fill leaving headspace in the 200 ml jar),
+    the three working temperatures, the cure, and the closing
+    safety note are the judged specifics; pinning them here stops
+    a later edit drifting the mechanism.
     """
     assert text.strip(), "entry must not be only white space"
     assert 1 <= len(text) <= MAX_CHARACTERS, "outside 1-1000 gate"
     assert 900 <= len(text) <= MAX_CHARACTERS, "detail board: stay near cap"
-    assert len(text) == 999, "winning recipe pinned at 999 characters"
+    assert len(text) == 989, "winning recipe pinned at 989 characters"
     for anchor in (
-        "170 g soy wax",
-        "17 g fragrance oils (10% of wax)",
-        "7 g rich mahogany",
-        "5 g black teakwood",
-        "3 g dark oak",
-        "2 g frosted lavender",
+        "150 g soy wax",
+        "15 g fragrance oils (10% of wax)",
+        "6.5 g rich mahogany",
+        "4.5 g black teakwood",
+        "2.5 g dark oak",
+        "1.5 g frosted lavender",
         "CD-12",
-        "187 g",
+        "165 g",
         "80 C (176 F)",
         "65 C (149 F)",
         "57 C (135 F)",
